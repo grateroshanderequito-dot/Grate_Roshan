@@ -1,0 +1,1380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{EDF9057A-F721-43B7-A892-3854A193A7AB}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Grate_Roshan.My.MyApplication</StartupObject>
+    <RootNamespace>Grate_Roshan</RootNamespace>
+    <AssemblyName>Grate_Roshan</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Grate_Roshan.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Grate_Roshan.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.32.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Protobuf.3.32.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.5.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>packages\MySql.Data.9.5.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="ZstdSharp, Version=0.8.6.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>packages\ZstdSharp.Port.0.8.6\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DBConnection.vb" />
+    <Compile Include="Finals.Designer.vb">
+      <DependentUpon>Finals.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Finals.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form21.Designer.vb">
+      <DependentUpon>Form21.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form21.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form22.Designer.vb">
+      <DependentUpon>Form22.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form22.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form23.Designer.vb">
+      <DependentUpon>Form23.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form23.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form24.Designer.vb">
+      <DependentUpon>Form24.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form24.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form25.Designer.vb">
+      <DependentUpon>Form25.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form25.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form601.Designer.vb">
+      <DependentUpon>Form601.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form601.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form61.Designer.vb">
+      <DependentUpon>Form61.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form61.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form62.Designer.vb">
+      <DependentUpon>Form62.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form62.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form63.Designer.vb">
+      <DependentUpon>Form63.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form63.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form64.Designer.vb">
+      <DependentUpon>Form64.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form64.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form65.Designer.vb">
+      <DependentUpon>Form65.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form65.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form66.Designer.vb">
+      <DependentUpon>Form66.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form66.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form67.Designer.vb">
+      <DependentUpon>Form67.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form67.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form68.Designer.vb">
+      <DependentUpon>Form68.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form68.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form69.Designer.vb">
+      <DependentUpon>Form69.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form69.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form71.Designer.vb">
+      <DependentUpon>Form71.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form71.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form72.Designer.vb">
+      <DependentUpon>Form72.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form72.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form73.Designer.vb">
+      <DependentUpon>Form73.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form73.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form74.Designer.vb">
+      <DependentUpon>Form74.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form74.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form75.Designer.vb">
+      <DependentUpon>Form75.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form75.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form81.Designer.vb">
+      <DependentUpon>Form81.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form81.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form82.Designer.vb">
+      <DependentUpon>Form82.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form82.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form83.Designer.vb">
+      <DependentUpon>Form83.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form83.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form84.Designer.vb">
+      <DependentUpon>Form84.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form84.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form85.Designer.vb">
+      <DependentUpon>Form85.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form85.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm31.Designer.vb">
+      <DependentUpon>frm31.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm31.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm32.Designer.vb">
+      <DependentUpon>Frm32.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm32.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm33.Designer.vb">
+      <DependentUpon>Frm33.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm33.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm34.Designer.vb">
+      <DependentUpon>Frm34.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm34.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm35.Designer.vb">
+      <DependentUpon>Frm35.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm35.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm36.Designer.vb">
+      <DependentUpon>Frm36.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm36.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm37.Designer.vb">
+      <DependentUpon>Frm37.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm37.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm41.Designer.vb">
+      <DependentUpon>Frm41.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm41.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm42.Designer.vb">
+      <DependentUpon>Frm42.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm42.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm43.Designer.vb">
+      <DependentUpon>Frm43.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm43.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm44.Designer.vb">
+      <DependentUpon>Frm44.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm44.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm45.Designer.vb">
+      <DependentUpon>Frm45.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm45.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm46.Designer.vb">
+      <DependentUpon>Frm46.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm46.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm47.Designer.vb">
+      <DependentUpon>Frm47.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm47.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm48.Designer.vb">
+      <DependentUpon>Frm48.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm48.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm49.Designer.vb">
+      <DependentUpon>Frm49.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm49.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm501.Designer.vb">
+      <DependentUpon>frm501.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm501.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm502.Designer.vb">
+      <DependentUpon>frm502.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm502.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm51.Designer.vb">
+      <DependentUpon>frm51.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm51.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm52.Designer.vb">
+      <DependentUpon>frm52.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm52.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm53.Designer.vb">
+      <DependentUpon>frm53.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm53.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm54.Designer.vb">
+      <DependentUpon>frm54.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm54.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm55.Designer.vb">
+      <DependentUpon>frm55.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm55.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm56.Designer.vb">
+      <DependentUpon>frm56.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm56.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm57.Designer.vb">
+      <DependentUpon>frm57.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm57.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm58.Designer.vb">
+      <DependentUpon>frm58.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm58.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm59.Designer.vb">
+      <DependentUpon>frm59.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm59.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBasicStringFunctions.Designer.vb">
+      <DependentUpon>frmBasicStringFunctions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmBasicStringFunctions.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFormattingFunctions.Designer.vb">
+      <DependentUpon>frmFormattingFunctions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmFormattingFunctions.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLesson.Designer.vb">
+      <DependentUpon>frmLesson.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLesson.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmManipulationFunctions.Designer.vb">
+      <DependentUpon>frmManipulationFunctions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmManipulationFunctions.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Midterms.Designer.vb">
+      <DependentUpon>Midterms.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Midterms.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Project.Designer.vb">
+      <DependentUpon>Project.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Project.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="w5sidepanel.Designer.vb">
+      <DependentUpon>w5sidepanel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="w5sidepanel.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="W7Output.Designer.vb">
+      <DependentUpon>W7Output.vb</DependentUpon>
+    </Compile>
+    <Compile Include="W7Output.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week1.Designer.vb">
+      <DependentUpon>Week1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week10.Designer.vb">
+      <DependentUpon>Week10.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week10.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week11-12.Designer.vb">
+      <DependentUpon>Week11-12.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week11-12.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week2.Designer.vb">
+      <DependentUpon>Week2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week3.Designer.vb">
+      <DependentUpon>Week3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week3.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week4.Designer.vb">
+      <DependentUpon>Week4.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week4.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week5.Designer.vb">
+      <DependentUpon>Week5.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week5.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week6.Designer.vb">
+      <DependentUpon>Week6.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week6.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week7.Designer.vb">
+      <DependentUpon>Week7.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week7.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Week8.Designer.vb">
+      <DependentUpon>Week8.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Week8.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Finals.resx">
+      <DependentUpon>Finals.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form21.resx">
+      <DependentUpon>Form21.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form22.resx">
+      <DependentUpon>Form22.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form23.resx">
+      <DependentUpon>Form23.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form24.resx">
+      <DependentUpon>Form24.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form25.resx">
+      <DependentUpon>Form25.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form601.resx">
+      <DependentUpon>Form601.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form61.resx">
+      <DependentUpon>Form61.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form62.resx">
+      <DependentUpon>Form62.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form63.resx">
+      <DependentUpon>Form63.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form64.resx">
+      <DependentUpon>Form64.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form65.resx">
+      <DependentUpon>Form65.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form66.resx">
+      <DependentUpon>Form66.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form67.resx">
+      <DependentUpon>Form67.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form68.resx">
+      <DependentUpon>Form68.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form69.resx">
+      <DependentUpon>Form69.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form71.resx">
+      <DependentUpon>Form71.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form72.resx">
+      <DependentUpon>Form72.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form73.resx">
+      <DependentUpon>Form73.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form74.resx">
+      <DependentUpon>Form74.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form75.resx">
+      <DependentUpon>Form75.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form81.resx">
+      <DependentUpon>Form81.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form82.resx">
+      <DependentUpon>Form82.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form83.resx">
+      <DependentUpon>Form83.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form84.resx">
+      <DependentUpon>Form84.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form85.resx">
+      <DependentUpon>Form85.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm31.resx">
+      <DependentUpon>frm31.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm32.resx">
+      <DependentUpon>Frm32.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm33.resx">
+      <DependentUpon>Frm33.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm34.resx">
+      <DependentUpon>Frm34.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm35.resx">
+      <DependentUpon>Frm35.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm36.resx">
+      <DependentUpon>Frm36.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm37.resx">
+      <DependentUpon>Frm37.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm41.resx">
+      <DependentUpon>Frm41.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm42.resx">
+      <DependentUpon>Frm42.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm43.resx">
+      <DependentUpon>Frm43.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm44.resx">
+      <DependentUpon>Frm44.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm45.resx">
+      <DependentUpon>Frm45.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm46.resx">
+      <DependentUpon>Frm46.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm47.resx">
+      <DependentUpon>Frm47.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm48.resx">
+      <DependentUpon>Frm48.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm49.resx">
+      <DependentUpon>Frm49.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm501.resx">
+      <DependentUpon>frm501.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm502.resx">
+      <DependentUpon>frm502.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm51.resx">
+      <DependentUpon>frm51.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm52.resx">
+      <DependentUpon>frm52.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm53.resx">
+      <DependentUpon>frm53.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm54.resx">
+      <DependentUpon>frm54.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm55.resx">
+      <DependentUpon>frm55.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm56.resx">
+      <DependentUpon>frm56.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm57.resx">
+      <DependentUpon>frm57.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm58.resx">
+      <DependentUpon>frm58.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm59.resx">
+      <DependentUpon>frm59.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmBasicStringFunctions.resx">
+      <DependentUpon>frmBasicStringFunctions.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFormattingFunctions.resx">
+      <DependentUpon>frmFormattingFunctions.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLesson.resx">
+      <DependentUpon>frmLesson.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmManipulationFunctions.resx">
+      <DependentUpon>frmManipulationFunctions.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Midterms.resx">
+      <DependentUpon>Midterms.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Project.resx">
+      <DependentUpon>Project.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="w5sidepanel.resx">
+      <DependentUpon>w5sidepanel.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="W7Output.resx">
+      <DependentUpon>W7Output.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week1.resx">
+      <DependentUpon>Week1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week10.resx">
+      <DependentUpon>Week10.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week11-12.resx">
+      <DependentUpon>Week11-12.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week2.resx">
+      <DependentUpon>Week2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week3.resx">
+      <DependentUpon>Week3.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week4.resx">
+      <DependentUpon>Week4.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week5.resx">
+      <DependentUpon>Week5.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week6.resx">
+      <DependentUpon>Week6.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week7.resx">
+      <DependentUpon>Week7.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Week8.resx">
+      <DependentUpon>Week8.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Resources\BG.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bgtext.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\btn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\character.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dog.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Side panel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sidebtn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\back btn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bgbox.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\boxes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DATA HANDLING.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW5.1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW5.11.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW5.1.1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\speech bubble.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gustavo-pinto-vilas-boas-animation-02.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pc.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW3.3.5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW3.3.4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW3.3.3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW3.3.2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW3.3.1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LESSONW3.4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_9.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T4_1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T5_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T5_1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T7_5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T7_4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T7_3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T7_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W3T7_1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W4T1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W4T2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W4box.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W4T3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Portrait Box.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\doggy.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\76f675a861c5a5d13edff7490d97af16.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\993060_188b9.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sparks.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mouse.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pixel-art-12601.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Patrick.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\duck-ducky.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dancing-duck-karlo.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\output-onlinegiftools.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\4244.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gifart2.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\butterfly.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tumblr_mnaldlebvk1rfjowdo1_500.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\book.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\humble-pixel-01-controller-2x-Photoroom.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Portrait_Box_3-removebg-preview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ATM_pixel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Farm.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Farm3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ducks.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W2T1Bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W2t2bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w2t5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Kuromi.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\images.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\f6b45b4e-0dcd-4cea-a493-92e5cd541cb7 %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w2testbg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w2bg.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t1bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\case.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\case %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\fireworks.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Character5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Character4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Character3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Character2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\wrong.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ChatGPT Image Sep 22, 2025, 04_38_49 PM.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t3.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t5bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\board.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\boat.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\priest.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\monster.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\left priest.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\left monster.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W6t7bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W6t7_light.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gamebox.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\greenlight.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\redlight.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t8bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arcade machine.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arcadeconsole.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t8panel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t9bg.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W6t9_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t10bg.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6t1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W6bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w6gifbg.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w7bg.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w7t1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ghibli.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W7t1box.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W7t1 Lesson.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W7T2bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W7T3bg.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W7T4BG.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W7T5.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bush.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\birdy.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\frog.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\totoro.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\totoro2.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vines %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\myneighbor.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mokazar-bg-cyberpunk-1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\kh.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vormish_-forestfullbuildreference1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\emmi-tiainen-cyberpunkday-scene.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\brendan-sullivan-screenshot-01.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mokazar-bg-cyberpunk-4.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mokazar-bg-cyberpunk-2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mvt1.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dancingtotoro.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\forestbg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vormish_-forestfullbuildreference2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bgbgbg.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vormish_-witchhut2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\brendan-sullivan-screenshot-08.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dardo-studios-241222-fpc-riverlands-01.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dardo-studios-240412-pf-fpc-manta-isles-concept-01.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\aymara-ridgeway-adams-map2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\jose-domingo-luna-castle.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\igor-lashtabega-back.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\laurene-savary-captureruines.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w5bg.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w5finalbg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sailormoon.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w7bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\star.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\background.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pixel_Robot.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\car1-ezgif.com-effects.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\irina-savchishina-diamond-scale.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\background 2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bgbgbg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\spiritedaway.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\giphy.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tumblr_ma120qgXxO1rfjowdo1_500.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\4324.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\source.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\70e159816193-ezgif.com-effects.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\scope.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\laurene-savary-capturecloitre.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w8t2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w8t3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w8t4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\w8t5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\finalsbg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\FINALS_BG.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\fsidepanel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\giphy %282%29.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W10t6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W10t5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W10t4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W10t3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W10t2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W10t1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lvl2bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\crudbg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\crudbg2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CRUDLogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-dog-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-cat-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-paw-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-exit-50.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>
